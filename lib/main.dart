@@ -1,4 +1,3 @@
-// Langkah 4 — Mendaftarkan Provider
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,7 +7,6 @@ import 'screens/catalog_screen.dart';
 
 void main() {
   runApp(
-    // Bungkus aplikasi agar CartProvider bisa diakses dari semua halaman.
     ChangeNotifierProvider(
       create: (context) => CartProvider(),
       child: const MyApp(),
@@ -21,10 +19,25 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF2563EB),
+      brightness: Brightness.light,
+    );
+
     return MaterialApp(
-      title: 'State Management',
+      title: 'TechStore',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.blue),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: colorScheme,
+        scaffoldBackgroundColor: colorScheme.surface,
+        appBarTheme: AppBarTheme(
+          backgroundColor: colorScheme.surface,
+          foregroundColor: colorScheme.onSurface,
+          scrolledUnderElevation: 0,
+          centerTitle: false,
+        ),
+      ),
       home: const CatalogScreen(),
       routes: {
         '/cart': (context) => const CartScreen(),
@@ -32,7 +45,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
-// TODO(Tugas 4 - nilai tambahan): Refactoring challenge.
-// Buat ulang aplikasi yang sama dengan Riverpod, Bloc, atau GetX
-// (sebaiknya di branch/proyek terpisah), lalu bandingkan di laporan.

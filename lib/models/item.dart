@@ -1,4 +1,4 @@
-// Langkah 2 — Model Data
+/// Model data untuk produk pada katalog dan keranjang belanja.
 class Item {
   final String name;
   final int price;
